@@ -41,7 +41,7 @@ machines:
   #       layer_mm: 0.2
   #       hole_bias_mm: -0.15     # printed hole − modelled hole
   #       shaft_bias_mm: +0.05    # printed pin − modelled pin
-  #       press_mm: 0.05          # diametral clearance that gave each fit
+  #       press_mm: -0.05         # actual diametral clearance that gave each fit (negative = interference)
   #       sliding_mm: 0.3
   #       free_mm: 0.5
   #       measured: YYYY-MM-DD

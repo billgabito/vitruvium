@@ -15,7 +15,7 @@ Ask once where the user keeps projects (default `~/mechanical-projects/`), remem
 ├── 03-model/              SolidCraft JSON scripts, .sc, STEP exports
 ├── 04-calculations/       calc notes with sources
 ├── 05-simulation/         meshes, CalculiX inputs/results, report
-├── 06-manufacturing/      routes.md, outsource.md
+├── 06-manufacturing/      routes.md, fits.md, outsource.md
 ├── 07-drawings/           PDF, DXF, bill of materials
 ├── 08-prototypes/         photos, tests, results
 ├── 09-audits/             auditor verdicts per round, designer responses, conciliator ruling (references/quality/audit-gate.md)

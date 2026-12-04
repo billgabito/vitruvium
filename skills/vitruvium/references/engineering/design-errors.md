@@ -26,6 +26,7 @@ Review every design against this list before delivery, and again in audits. Each
 17. Tolerance the workshop cannot measure → unverifiable part → match tolerances to the measuring tools in the profile.
 18. Unchecked tolerance stack → parts don't assemble → worst-case/RSS stack on critical chains.
 19. Ignoring thermal expansion between materials → seizure or looseness → compute clearances at temperature extremes.
+44. Mating feature modelled at nominal, ignoring the process (printed hole Ø8 for an Ø8 shaft; plasma hole for a pin fit) → parts do not fit or are loose → size each fit for both processes, compensate the model, coupon for printers, secondary operation where the process cannot hold it (references/manufacturing/tolerances.md).
 
 ## Materials and environment
 20. Dissimilar metals in contact with moisture → galvanic corrosion → isolate, same material, coatings.

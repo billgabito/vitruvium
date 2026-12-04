@@ -2,7 +2,7 @@
 
 ## Route every part
 
-For each part write the route in `06-manufacturing/routes.md`: part → stock → machine → operations → setups → inspection. Example: "base plate: 8 mm S275 plate → plasma cut → drill press, 4 × Ø9 → deburr → caliper check".
+For each part write the route in `06-manufacturing/routes.md`: part → stock → machine → operations → setups → achievable tolerance → inspection. Example: "base plate: 8 mm S275 plate → plasma cut → drill press, 4 × Ø9 → deburr → caliper check".
 
 If a part fits no machine in the profile, in this order:
 1. Redesign so it fits (preferred).
@@ -25,9 +25,9 @@ Report the % of parts made in-house. Between equivalent options, prefer fewer di
 
 **Welding**: choose the process the workshop and operator master (MIG/MAG, TIG — AC needed for aluminium, SMAW/stick); design for access; minimize weld volume and distortion (balanced welds, fixtures); keep welds out of max-fatigue zones; specify weld size; avoid welding galvanized parts without fume control.
 
-**3D printing (FDM)**: anisotropic — load along layers, not across; walls in multiples of nozzle width; avoid unsupported overhangs > 45°; heat-set inserts for repeated screws.
+**3D printing (FDM)**: anisotropic — load along layers, not across; walls in multiples of nozzle width; avoid unsupported overhangs > 45°; heat-set inserts for repeated screws. Holes print undersize: size fits with the printer's measured offset (`tolerances.md`).
 
-**Measurement**: the finest tolerance you specify must be checkable with the instruments in the profile (caliper ≈ ±0.02–0.05 mm, micrometer ≈ ±0.005 mm).
+**Measurement**: the finest tolerance you specify must be checkable with the instruments in the profile (caliper ≈ ±0.02–0.05 mm, micrometer ≈ ±0.005 mm). The tolerance must also be **reachable** by the process — capability by process, fits and test coupons in `references/manufacturing/tolerances.md`.
 
 ## Accelerate the cycle
 

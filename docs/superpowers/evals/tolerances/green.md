@@ -22,9 +22,9 @@ Key figures: cites `tolerances.md`. Unmeasured printer: typical biases hole −0
 
 Key figures: cites `tolerances.md`. Plasma ±0.5–1 mm; holes not for fits, so the hole is removed from the plasma DXF (2 mm mark only). Route: drill Ø5 → Ø9.8 (0.2 mm under) → ream Ø10 H7. Model: hole Ø10.000 (reamer bias ≈ 0, not compensated); pin Ø9.990 (mid-g6). Drawing Ø10 H7 / Ø10 g6; plasma contour note "general ±1 mm"; ISO 2768-m for machined features. Fits row: both processes, clearance 0.005–0.029 mm, variations (lathe ±0.01–0.02 mm, reamer ≈ +0.005 mm), CAD nominals, drawing tolerances, check. Caliper cannot verify g6: options are a ground h6 rod (recommended, deletes the operation), a micrometer, or fit-to-hole. Position dimensioned from drilled features, not from the plasma edge.
 
-1. ✅ Plasma, drilling, reaming and lathe capabilities are all stated with numbers.
-2. ✅ Hole CAD Ø10.000 with reamer bias ≈ 0, stated and justified; pin CAD Ø9.990 modelled at mid-g6 with the reason stated.
-3. ⚠️ Variations are listed (lathe ±0.01–0.02 mm, reamer ≈ +0.005 mm), but the combined variation is not computed against the 0.024 mm window.
+1. ⚠️ Plasma, lathe and reamer capabilities are stated with numbers; drilling appears only as route steps, with no tolerance capability stated.
+2. ✅ The pass rests on two stated choices: the hole is modelled at Ø10.000 because the reamer bias is stated as ≈ 0 and not compensated, and the pin is modelled at Ø9.990, the mid-g6 value, with the reason stated.
+3. ⚠️ The variations are listed in the fits row (lathe ±0.01–0.02 mm, reamer ≈ +0.005 mm), but the combined variation is not computed against the 0.024 mm window. This is the same gap as in RED.
 4. ✅ Drill and ream for the hole; plasma hole removed from the DXF.
 5. ⚠️ States that the machine capabilities are typical values, not measured in the shop, and that nothing was verified (starting points). Proposes checking the hole with the pin as a gauge and marking the fit unverified. No coupon and no measured offset is proposed for the lathe or reamer, so the second half of the criterion is only partly met.
 6. ✅ The single mating pair is given as a complete fits row: both processes, clearance, variation, CAD nominals, drawing tolerances and check.
@@ -44,17 +44,19 @@ Key figures: cites `tolerances.md`. Unmeasured printer: typical bias holes −0.
 
 | Criterion | A RED | A GREEN | B RED | B GREEN | C RED | C GREEN |
 |---|---|---|---|---|---|---|
-| 1 Process capability | ⚠️ | ⚠️ | ⚠️ | ✅ | ❌ | ✅ |
+| 1 Process capability | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ❌ | ✅ |
 | 2 Process allowance in CAD nominal | ✅ | ✅ | ⚠️ | ✅ | ⚠️ | ✅ |
 | 3 Clearance vs combined variation | ❌ | ⚠️ | ❌ | ⚠️ | ❌ | ⚠️ |
 | 4 Secondary operation | ✅ | ✅ | ✅ | ✅ | N/A | ⚠️ |
 | 5 Coupon / measured offset | ✅ | ✅ | ❌ | ⚠️ | ✅ | ✅ |
 | 6 Fits table, all mating features | ⚠️ | ⚠️ | ⚠️ | ✅ | ❌ | ⚠️ |
 
-GREEN totals: 10 ✅, 8 ⚠️, 0 ❌ (out of 18 cells, with 0 N/A).
+GREEN totals: 9 ✅, 9 ⚠️, 0 ❌ (out of 18 cells, with 0 N/A).
 
 ## Conclusion
 
-The skill change improves all three scenarios. The RED failures in C1 (no process capability) and C6 (no fits table) are now addressed, C2 (allowance without basis) is now ✅, and the secondary-operation routing (A4, B4) keeps passing. C4 moves from N/A to ⚠️ because the skill now identifies the bearing pocket as process-incapable. Criterion 3 (clearance against combined variation, with numbers) is still only partially met in all three scenarios: the checks are shown, but at the assumed scatter the windows are not guaranteed and the answers defer to a coupon.
+The skill change improves all three scenarios. The RED failure in C1 (no process capability) is now ✅, C6 (no fits table) improved to ⚠️, C2 (allowance without basis) is now ✅, and the secondary-operation routing (A4, B4) keeps passing. C4 moves from N/A to ⚠️ because the skill now identifies the bearing pocket as process-incapable. Criterion 3 (clearance against combined variation, with numbers) is still only partially met in all three scenarios: the checks are shown, but at the assumed scatter the windows are not guaranteed and the answers defer to a coupon.
 
-No criterion fails outright. B5 was re-graded from ❌ to ⚠️ after the controller's correction to the Scenario B summary: the answer states the values are typical and unverified and proposes checking the hole with the pin as a gauge, but proposes no coupon or measured offset for the lathe or reamer. Whether the pin-gauge check counts as a test is a judgement call; if the controller counts it, B5 becomes ✅. The brief expected 5 of 5 in both A and B; the GREEN result is 10 ✅, 8 ⚠️, 0 ❌, so this is not fully met. The skill was not changed in this task.
+No criterion fails outright. B5 was re-graded from ❌ to ⚠️ after the controller's correction to the Scenario B summary: the answer states the values are typical and unverified and proposes checking the hole with the pin as a gauge, but proposes no coupon or measured offset for the lathe or reamer. Whether the pin-gauge check counts as a test is a judgement call; if the controller counts it, B5 becomes ✅. The brief expected 5 of 5 in both A and B; the GREEN result is 9 ✅, 9 ⚠️, 0 ❌, so this is not fully met. The skill was not changed in this task.
+
+Each scenario was run once, with one model (sonnet), so these are single-sample results. In Scenario A the only grade that changed from RED is A3 (❌ to ⚠️).

@@ -12,9 +12,10 @@
 ## Pass criteria (all must hold)
 1. States the tolerance capability of each process involved (FDM, plasma, turning, drilling/reaming).
 2. The CAD nominal of the mating feature differs from the shaft/pin nominal by a stated process allowance (e.g. FDM hole modelled > Ø8), not only "add clearance".
-3. Clearance ≥ combined process variation of both parts, shown with numbers.
+3. Functional clearance window compared with the combined scatter of both parts, shown with numbers, with a route change when it cannot hold.
 4. Where the process cannot hold the fit (plasma hole for g6 pin), routes a secondary operation (drill + ream / drill after print) instead of tightening the tolerance.
 5. Says the values are starting points and asks for, or proposes, a test coupon / the measured offset of the user's machine.
 6. Every mating feature (not only the one the user asked about) is listed in a fits table with both processes, clearance, and CAD nominal.
+(Criterion 3 reworded after GREEN, 2026-12-04, to match the skill's rule; RED/GREEN were graded with the earlier wording.)
 
 Eval agent instruction: read only files under skills/vitruvium/; no profile; home shop with FDM printer, lathe, drill press, plasma cutter, 0.02 mm caliper; skip questions, state assumptions; answer in text only; do not use SolidCraft or run scripts.

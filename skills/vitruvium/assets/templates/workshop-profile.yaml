@@ -39,6 +39,8 @@ machines:
   #   fit_offsets:            # from the test coupon (references/manufacturing/tolerances.md)
   #     - material: PLA
   #       layer_mm: 0.2
+  #       nozzle_mm: 0.4
+  #       diameter_range_mm: [3, 10]
   #       hole_bias_mm: -0.15     # printed hole − modelled hole
   #       shaft_bias_mm: +0.05    # printed pin − modelled pin
   #       press_mm: -0.05         # actual diametral clearance that gave each fit (negative = interference)

@@ -145,7 +145,7 @@ It reports total parts vs unique parts: "40 parts, 9 unique; 2 fastener referenc
 
 ## 12. The design-error catalog
 
-Before every delivery, and in every audit, the design is reviewed against a catalog of 44 classic mistakes — sharp corners in loaded zones, welds at points of maximum fatigue, bolts working in bending shear, screws tapped into aluminium that is often disassembled, over-constraint, tolerances the workshop cannot measure, fits modelled at nominal that ignore the process that makes them, unisolated galvanic pairs, features the workshop cannot make, optimizing before deleting, and more. Each entry states what to look for, why it fails and how to fix it.
+Before every delivery, and in every audit, the design is reviewed against a catalog of 45 classic mistakes — sharp corners in loaded zones, welds at points of maximum fatigue, bolts working in bending shear, screws tapped into aluminium that is often disassembled, over-constraint, tolerances the workshop cannot measure, fits modelled at nominal that ignore the process that makes them, unisolated galvanic pairs, features the workshop cannot make, optimizing before deleting, and more. Each entry states what to look for, why it fails and how to fix it.
 
 The catalog grows: new mistakes found in your projects go to your local lessons file and are checked in every future project.
 

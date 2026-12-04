@@ -362,7 +362,7 @@ function asmOffset(obj){ return asmOff.get(obj) || new THREE.Vector3(); }
 // Logical groups for the tree (references/engineering/parts.md): parts.json "group" wins, else the ID code
 const GROUPS = [['AS', 'Sub-assemblies'], ['P', 'Fabricated parts'], ['SH', 'Shafts and pins'], ['BR', 'Bearings and bushings'],
   ['G', 'Gears, pulleys and wheels'], ['SP', 'Springs'], ['SE', 'Seals and gaskets'], ['FS', 'Fasteners'], ['MO', 'Motors and actuators'],
-  ['SN', 'Sensors and electronics'], ['CP', 'Commercial parts']];
+  ['SN', 'Sensors and electronics'], ['CP', 'Commercial parts'], ['CX', 'Context (existing neighbours, not fabricated)']];
 function groupName(id, p){ if (p && p.group) return p.group; const m = /^([A-Z]+)-/.exec(id || ''); const g = m && GROUPS.find(x => x[0] === m[1]); return g ? g[1] : 'Other'; }
 function grouped(items){ const map = new Map();
   for (const it of items){ const g = groupName(it.id, it.p); if (!map.has(g)) map.set(g, []); map.get(g).push(it); }

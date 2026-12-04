@@ -23,7 +23,7 @@ Do not ask about the workshop here — it is in the profile. Ask only "any new e
 | Inputs | loads (magnitude, direction, static/dynamic/impact, cycles), motions, energy |
 | Outputs | motion, force, position, flow… |
 | Elements handled | water, chemicals, food, heat, UV, dust, human contact |
-| Interfaces | neighbouring parts, fasteners, shafts, existing structure |
+| Interfaces | neighbouring parts, fasteners, shafts, existing structure — and the elements before and after it in the machine; detailed in the context map (`engineering/system-context.md`) |
 | Constraints | space envelope, mass, budget, deadline, quantity |
 | Destiny | concept / functional / final one-off / series |
 | Ingress protection | IP rating needed? (e.g. IP54, IP66/IP67) and whether it must be certified |

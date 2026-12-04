@@ -19,6 +19,7 @@ Every part of a design gets an **ID**, a **name** and a **reason to exist** from
 | SN | Sensor, switch, electronics | limit switch, proximity sensor, encoder, PCB |
 | CP | Other commercial part | linear guide, handle, cable gland |
 | AS | Sub-assembly | lid assembly |
+| CX | Context element: an existing neighbour that acts on the design, modelled and simulated but not fabricated nor in the BOM (`engineering/system-context.md`) | supply reel, take-up spider, machine frame |
 
 Identical parts share one ID with a quantity (eight identical screws = `FS-01`, qty 8).
 

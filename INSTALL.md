@@ -9,7 +9,7 @@ You are installing the Vitruvium skill for the user. Follow these steps in order
    - Other agents with a skills folder: link `~/vitruvium/skills/vitruvium` into it.
    - Agents that use AGENTS.md: ask before adding a pointer to `~/vitruvium/skills/vitruvium/SKILL.md` in the user's global instructions.
 
-3. **Auditor and conciliator** (recommended). If your host supports subagents, ask whether to link them (Claude Code: `mkdir -p ~/.claude/agents && ln -s ~/vitruvium/agents/vitruvium-*.md ~/.claude/agents/`). Otherwise tell the user audits will run in a separate session.
+3. **System reviewer, auditor and conciliator** (recommended). If your host supports subagents, ask whether to link them (Claude Code: `mkdir -p ~/.claude/agents && ln -s ~/vitruvium/agents/vitruvium-*.md ~/.claude/agents/`). Otherwise tell the user audits will run in a separate session.
 
 4. **Tools.** Run `sh ~/vitruvium/skills/vitruvium/scripts/check_tools.sh` and show the result. For each missing tool, give the command for the user's OS from `skills/vitruvium/references/tools/tools-setup.md` and install it only if the user agrees.
 

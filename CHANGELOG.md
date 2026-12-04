@@ -2,6 +2,10 @@
 
 Newest first. Each version: what changed and why.
 
+## v1.4.0 — 2026-12-04
+- **Design inside the system** (`engineering/system-context.md`, new principle 7): a **context map** of the elements that act on the part (upstream, downstream, around), built from the user's first information; neighbours modelled as context bodies (`CX`, not fabricated) with their motion; a **system simulation** of the part with its neighbours (kinematic sweep over the whole range, loads at each corner of the envelope, transients and faults, resonance) whose results drive alternatives, optimizations and reviews; loads for FEA come from it. New **independent system reviewer** (`agents/vitruvium-system-reviewer.md`) that builds its own neighbour list from the user's inputs and blocks a design whose context is missing; design error 45; audit gate and auditor check it. *Why:* a cable guide was designed for the short cable between two reels without the reels — correct alone, wrong in its machine.
+- **Typical tolerances for the user's own machines by default** (`manufacturing/tolerances.md`): typical values are researched for each machine's brand and model, saved in the profile and used without stopping the design; the user can set their own values any time, in the conversation or in the profile (`source: typical | measured | manual`; manual wins); the coupon is optional. *Why:* the user wants sensible defaults now and control later.
+
 ## v1.3.0 — 2026-12-04
 - **Tolerances by manufacturing process** (`manufacturing/tolerances.md`): every fit is sized for the processes that make both parts — capability table (FDM, resin, SLS/MJF, milling, turning, drilling, reaming, laser, plasma, waterjet, bending, welding, casting), FDM fit clearances, CAD nominal compensated for the process bias, secondary operations where the process cannot hold the fit, and a test coupon whose measured offsets are saved in the workshop profile (`fit_offsets`). New `06-manufacturing/fits.md`, design error 44, non-negotiable, and audit check. *Why:* printed parts modelled at nominal did not fit; each process has its own accuracy.
 

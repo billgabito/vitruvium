@@ -1,6 +1,6 @@
 # Independent audit gate (before the user sees a result)
 
-No iteration is presented to the user as a result until an **independent auditor** has reviewed it and approved it. The designer must not audit its own work: it knows what it meant to do and will see that instead of what is there.
+No iteration is presented to the user as a result until an **independent system reviewer** and an **independent auditor** have reviewed it and approved it. The system reviewer (`agents/vitruvium-system-reviewer.md`, rules in `engineering/system-context.md`) runs first; its findings join the auditor's in the same correction rounds and conciliation. The designer must not audit its own work: it knows what it meant to do and will see that instead of what is there.
 
 ## What "independent" means
 
@@ -11,7 +11,7 @@ No iteration is presented to the user as a result until an **independent auditor
 
 ## What the auditor receives
 
-Paths only, no explanations: `01-requirements/` (black box, requirements), `02-concept/decision.md`, `03-model/` (current export, parts.json, assembly.json, motion.json), `04-calculations/`, `05-simulation/current/` (results.json, summary.md), `06-manufacturing/`, `07-drawings/` if any, the workshop profile, the latest `CHANGELOG.md` entry, and the viewer state (`curl -s http://127.0.0.1:8765/state` or "no live viewer").
+Paths only, no explanations: `01-requirements/` (black box, requirements), `02-concept/decision.md`, `03-model/` (current export, parts.json, assembly.json, motion.json), `04-calculations/`, `05-simulation/current/` (results.json, summary.md), `05-simulation/system/` (system simulation), `01-requirements/context.md` and `inputs/`, `06-manufacturing/`, `07-drawings/` if any, the workshop profile, the latest `CHANGELOG.md` entry, and the viewer state (`curl -s http://127.0.0.1:8765/state` or "no live viewer").
 
 ## Checklist (the auditor verifies, it does not trust)
 
@@ -21,7 +21,7 @@ Paths only, no explanations: `01-requirements/` (black box, requirements), `02-c
 3. **Calculations**: units consistent; loads match the black box; hand calculation present; FEA agrees with it (±15% where valid); mesh study done; singularities not reported as real stress; safety factors stated and adequate.
 4. **Failure modes**: fatigue, buckling, joints, wear, corrosion, sealing/IP — whatever applies.
 5. **Design-error catalog**: every item checked (`references/engineering/design-errors.md`).
-6. **Interfaces and motion**: motion.json matches the CAD joints; elastic parts deform with real values (k, free and solid length); no collision and no coil bind through the full range (viewer full-range check and SolidCraft interference agree), except declared `allowed_contacts`.
+6. **System and interfaces**: the system reviewer's verdict is APPROVED for this version; loads in calculations and FEA come from the system simulation; changes were re-simulated in the system. **Motion**: motion.json matches the CAD joints; elastic parts deform with real values (k, free and solid length); no collision and no coil bind through the full range (viewer full-range check and SolidCraft interference agree), except declared `allowed_contacts`.
 7. **Manufacturability and assembly**: every part routed to a machine in the workshop profile; tolerances measurable there; every fit in `06-manufacturing/fits.md` sized for the processes of both parts (capability measured or marked typical, functional window wider than the combined scatter of both parts, CAD nominal compensated, secondary operation where the process cannot hold it); outsourcing justified. **The design can be assembled**: `assembly.json` exists for multi-part designs; every step has a free insertion path at its moment in the sequence, tool access and evidence; no trapped parts; fits allow assembly; wear and service parts can be removed. A design that cannot be assembled is a blocker, whatever its other qualities.
 8. **Drawings** (if produced): dimensions and tolerances complete and consistent with the model.
 9. **Faithful presentation**: every part looks like what it is (springs as helices, screws with heads and drives, gears with teeth, catalog parts from manufacturer STEP where available — engineering/parts.md); the 3D export is current (`stale: false`); numbers in the changelog match the result files; nothing claimed that was not verified.

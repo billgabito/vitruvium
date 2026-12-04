@@ -52,7 +52,7 @@ Claude Code:
 ```
 ln -s ~/vitruvium/skills/vitruvium ~/.claude/skills/vitruvium
 ```
-Independent auditor and conciliator (Claude Code subagents, recommended):
+Independent system reviewer, auditor and conciliator (Claude Code subagents, recommended):
 ```
 mkdir -p ~/.claude/agents && ln -s ~/vitruvium/agents/vitruvium-*.md ~/.claude/agents/
 ```
@@ -114,6 +114,6 @@ MIT — see [LICENSE](LICENSE).
 
 ## How to cite (IEEE)
 
-> [1] W. Campos V., *Vitruvium: An AI agent skill for parametric mechanical design based on mechanical simplicity*, ver. 1.3.0. (2026). [Online]. Available: https://github.com/billgabito/vitruvium
+> [1] W. Campos V., *Vitruvium: An AI agent skill for parametric mechanical design based on mechanical simplicity*, ver. 1.4.0. (2026). [Online]. Available: https://github.com/billgabito/vitruvium
 
 Machine-readable metadata is in [CITATION.cff](CITATION.cff).

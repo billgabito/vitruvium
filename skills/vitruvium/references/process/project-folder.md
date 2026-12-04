@@ -10,11 +10,12 @@ Ask once where the user keeps projects (default `~/mechanical-projects/`), remem
 <project>/
 ├── README.md              what it is, status, current version, workshop profile used
 ├── 00-questions/          concept images for questions; current.json = question shown in the viewer
-├── 01-requirements/       references/process/interview.md, black-box.md, requirements.md
+├── inputs/                the user's original photos, videos, sketches and messages
+├── 01-requirements/       references/process/interview.md, black-box.md, requirements.md, context.md (engineering/system-context.md)
 ├── 02-concept/            deleted.md, references/process/alternatives.md, decision.md
 ├── 03-model/              SolidCraft JSON scripts, .sc, STEP exports
 ├── 04-calculations/       calc notes with sources
-├── 05-simulation/         meshes, CalculiX inputs/results, report
+├── 05-simulation/         system/ (part with its neighbours), meshes, CalculiX inputs/results, report
 ├── 06-manufacturing/      routes.md, fits.md, outsource.md
 ├── 07-drawings/           PDF, DXF, bill of materials
 ├── 08-prototypes/         photos, tests, results

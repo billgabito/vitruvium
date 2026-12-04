@@ -2,6 +2,9 @@
 
 Newest first. Each version: what changed and why.
 
+## v1.3.0 — 2026-12-04
+- **Tolerances by manufacturing process** (`manufacturing/tolerances.md`): every fit is sized for the processes that make both parts — capability table (FDM, resin, SLS/MJF, milling, turning, drilling, reaming, laser, plasma, waterjet, bending, welding, casting), FDM fit clearances, CAD nominal compensated for the process bias, secondary operations where the process cannot hold the fit, and a test coupon whose measured offsets are saved in the workshop profile (`fit_offsets`). New `06-manufacturing/fits.md`, design error 44, non-negotiable, and audit check. *Why:* printed parts modelled at nominal did not fit; each process has its own accuracy.
+
 ## v1.2.0 — 2026-11-16
 - **Questions with a picture** (`process/visual-questions.md`): questions about shape, layout, alternatives, motion, assembly or position come with a concept image per option (SVG sketch in Vitruvium style or viewer screenshot), saved in `00-questions/`; the live viewer shows a **Question panel** over the 3D view with the options side by side (`00-questions/current.json`), and the image is also attached in the conversation when the host allows. *Why:* a picture explains what text cannot.
 

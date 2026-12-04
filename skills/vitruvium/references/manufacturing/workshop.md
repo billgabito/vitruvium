@@ -16,7 +16,7 @@ Ask for specifics only when a part needs them, then save them:
 - part needs aluminium welding → "Does your TIG welder have AC, and does the welder have aluminium practice?"
 - part is a 400 mm shaft → "What is your lathe's distance between centres and swing?"
 - sheet part 3 mm × 1.2 m → "Bending length and max thickness of your brake?"
-- part has a fit made on a machine without measured accuracy → "Your printer's holes: do they come out undersize? If you don't know, I'll model a test coupon first." (`references/manufacturing/tolerances.md`)
+- a machine has no tolerance values yet → do not ask: research typical values for its brand and model, save them (`source: typical`), and tell the user in one line that they can change them any time (`references/manufacturing/tolerances.md`). Ask the model only if a fit needs it and it is unknown: "Which printer model is it?"
 
 Each answer goes into the profile with the date. Never ask the same thing twice.
 
@@ -26,4 +26,4 @@ Load the profile, summarize it in one line, and ask only: "Any new equipment or 
 
 ## What to capture per machine
 
-Type and model, working envelope (travel, swing, bed size, bending length), capacity (max thickness, diameter, amperage), accuracy (measured, with date) and fit offsets per material for printers and cutters, accessories (dividing head, rotary table, tailstock, steady rest), materials it handles, and condition notes. For people: processes they master, ones they don't, certifications.
+Type and model, working envelope (travel, swing, bed size, bending length), capacity (max thickness, diameter, amperage), accuracy and fit offsets (per material for printers and cutters), each with its source — typical for the model, measured, or manual — and date, accessories (dividing head, rotary table, tailstock, steady rest), materials it handles, and condition notes. For people: processes they master, ones they don't, certifications.

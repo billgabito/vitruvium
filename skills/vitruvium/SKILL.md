@@ -117,7 +117,7 @@ Templates (workshop profile, requirements, project README, design log, lessons) 
 - Units always stated; never mixed without conversion. Metric/ISO by default; inch/ASME when needed.
 - Safety factors, standards and protection against serious failures may be questioned, but are removed only with evidence (calculation or test).
 - No tolerance the workshop cannot measure.
-- No fit modelled at nominal: every mating size accounts for the accuracy of the process that makes each part — measured on the user's machine when it exists, typical otherwise and said so.
+- No fit modelled at nominal: every mating size accounts for the accuracy of the process that makes each part — the user's own values (manual or measured) when they exist, otherwise typical values researched for that machine model — always saying which.
 - Never "it can't be done" without an alternative.
 - Declare what was not verified; an unchecked design is never presented as validated.
 - If the audit or conciliation could not be independent, say so.

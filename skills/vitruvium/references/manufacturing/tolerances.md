@@ -7,13 +7,25 @@ Every process has its own accuracy. A fit is designed for the processes that mak
 For every mating feature (shaft/hole, pin/slot, tab/slot, snap, press fit, sliding joint, thread, gasket groove):
 
 1. **Know each part's process** — from its route (`06-manufacturing/routes.md`). Different processes on the two parts are normal (turned pin in a printed hole).
-2. **Take each process's capability** — the workshop profile's measured value first (`machines[].accuracy`, `fit_offsets`); otherwise the table below, marked "typical, not measured".
+2. **Take each machine's capability**, best source first: values the user set (`source: manual`) → measured with the coupon (`source: measured`) → typical values for that machine model, researched and saved in the profile (`source: typical`) → the generic table below. Use the best one available by default; never stop a design to ask for a coupon or for custom values. → "Typical values by default, custom values any time" below.
 3. **Choose the function** — press, location, sliding, free/clearance — and its target clearance with the window that still works (e.g. sliding 0.2–0.4; negative = interference).
-4. **Check it can hold**: remove the systematic bias first (step 5); what is left is the scatter (repeatability). The functional window (largest − smallest clearance that still works) must be wider than the combined scatter of both parts — worst case: sum of both full bands (each ±0.1 part contributes 0.2; two parts → 0.4); RSS only for ≥ 4 contributors or production lots. Typical table values mix bias and scatter: on an unmeasured machine, run the coupon first — the check needs measured scatter. If it cannot hold, do not tighten the number — change the route: drill after print, drill + ream, machine the bore, use a catalog bushing or dowel, use a compliant feature that absorbs the scatter (crush ribs, slotted or split bore — printed press fits), or redesign to a clearance fit with a retainer or retaining compound.
+4. **Check it can hold**: remove the systematic bias first (step 5); what is left is the scatter (repeatability). The functional window (largest − smallest clearance that still works) must be wider than the combined scatter of both parts — worst case: sum of both full bands (each ±0.1 part contributes 0.2; two parts → 0.4); RSS only for ≥ 4 contributors or production lots. With typical values the check is an estimate (they mix bias and scatter): use them, say so in `fits.md`, and prefer fits that can be corrected after making (drill, ream, sand, crush ribs). If it cannot hold, do not tighten the number — change the route: drill after print, drill + ream, machine the bore, use a catalog bushing or dowel, use a compliant feature that absorbs the scatter (crush ribs, slotted or split bore — printed press fits), or redesign to a clearance fit with a retainer or retaining compound.
 5. **Compensate the model**: bias = size as made − size modelled (signed; FDM holes ≈ −0.1 to −0.3, pins ≈ 0 to +0.1). CAD nominal = target size − bias, for holes and pins alike (hole bias −0.15 → model the hole 0.15 larger). The CAD is what the machine receives; it must already contain the allowance.
-6. **Write it down** in `06-manufacturing/fits.md`, one row per fit: `fit | part A (process) | part B (process) | function | target clearance | process variation | CAD nominal A | CAD nominal B | drawing tolerance | check`. Put the functional tolerance on the drawing. Only fits the workshop can measure (`manufacturing.md`, Measurement).
+6. **Write it down** in `06-manufacturing/fits.md`, one row per fit: `fit | part A (process) | part B (process) | function | target clearance | process variation (source) | CAD nominal A | CAD nominal B | drawing tolerance | check`. Put the functional tolerance on the drawing. Only fits the workshop can measure (`manufacturing.md`, Measurement).
 
-## Typical capability (starting points — replace with measured values)
+## Typical values by default, custom values any time
+
+The default is **typical values for the user's own machines**, not a generic process. The user can replace them whenever they want.
+
+1. **Research once per machine.** When a machine enters the profile with its brand and model (or is first needed for a fit), look up its typical tolerances: the manufacturer's stated accuracy first, then the defaults its maker ships for it (slicer profile: XY/hole compensation, kerf for cutters), then independent tests that measured it. Data rules of `catalog-search.md` apply. Model unknown or nothing found → the generic table below for its process.
+2. **Save them** in the profile under that machine (`accuracy`, `fit_offsets`) with `source: typical`, `ref` (URL or document) and `date`; per material and nozzle where it matters.
+3. **Tell the user in one line, without stopping:** "Using typical tolerances for your <model> (<ref>): holes −0.15 mm, general ±0.2 mm. You can change them any time." Then go on with the design.
+4. **Custom values any time:** the user can say it in the conversation ("my holes come out 0.1 smaller", "use ±0.05 on the lathe") or edit the profile file (`~/.vitruvium/workshops/<name>.yaml`). Save what they say with `source: manual` and the date. Manual values win over everything until the user changes them; never overwrite them with typical or measured values without asking.
+5. **Measured values** from the test coupon are saved with `source: measured`; offer the coupon when a fit is tight or a typical value proved wrong.
+
+Every row of `fits.md` says which source its numbers came from.
+
+## Typical capability by process (generic fallback — used only when the machine has no values)
 
 | Process | Typical tolerance | Systematic bias / notes |
 |---|---|---|
@@ -46,18 +58,18 @@ These are the clearances the parts must have **after** printing. The CAD is neve
 | Bolt clearance hole | screw Ø + 0.4–0.5 mm actual for M3–M5 (ISO 273 medium: M3 +0.4, M4–M5 +0.5, M6 +0.6, M8–M10 +1.0, M12–M16 +1.5) | Compensate the hole bias in CAD |
 | Precision (location on a metal shaft) | not from the printer | Print undersize and drill or ream after |
 
-Example: PLA bushing sliding on an Ø8 h6 shaft (Ø7.991–8.000). Target actual clearance 0.3 mm (window 0.2–0.4) → hole Ø8.3; the printer's measured hole bias is −0.15 (coupon scatter ±0.05) → CAD = 8.3 − (−0.15) = **model Ø8.45**; worst case 0.25–0.36 mm, inside the window. Unmeasured printer → use the mid typical bias −0.2 → model Ø8.5, mark it "unverified", and print the coupon first. Or model Ø7.9 and open it after printing: drill Ø8.1, measure, and step to Ø8.2 only if tight — twist drills cut 0.05–0.25 oversize, so one Ø8.2 pass can reach 0.46, outside the window. Do not ream a PLA sliding fit to H7: on h6 it is near zero clearance.
+Example: PLA bushing sliding on an Ø8 h6 shaft (Ø7.991–8.000). Target actual clearance 0.3 mm (window 0.2–0.4) → hole Ø8.3; the printer's measured hole bias is −0.15 (coupon scatter ±0.05) → CAD = 8.3 − (−0.15) = **model Ø8.45**; worst case 0.25–0.36 mm, inside the window. No manual or measured value → use the printer's typical bias from the profile (e.g. −0.2) → model Ø8.5, write "typical" in `fits.md`, and mention once that the user can set their own value or print the coupon. Or model Ø7.9 and open it after printing: drill Ø8.1, measure, and step to Ø8.2 only if tight — twist drills cut 0.05–0.25 oversize, so one Ø8.2 pass can reach 0.46, outside the window. Do not ream a PLA sliding fit to H7: on h6 it is near zero clearance.
 
 ## Test coupon (calibration real hardware needs)
 
-FDM, resin and laser/plasma kerf depend on the specific machine, material, nozzle and settings. Before the first precise fit on a machine-material pair without a measured offset:
+FDM, resin and laser/plasma kerf depend on the specific machine, material, nozzle and settings. The coupon is optional: offer it when a fit is tight or a typical value proved wrong; never block a design on it.
 
 1. Model a parametric coupon: a plate with holes and matching pins Ø3, Ø5, Ø8, Ø10 (the sizes the project uses), each from −0.2 to +1.0 mm around nominal in 0.1 mm steps; holes in the same orientation as the real part (vertical and horizontal if both are used); export with fine tessellation (coarse STL facets make holes undersize). For cutting, a slot set and a square of known size to measure kerf.
 2. Make it with the same settings, material and orientation as the parts, measure holes with gauge pins or drill shanks (calipers read small printed holes poorly), pins with a micrometer or caliper, and try the fits by hand. Note the scatter between repeats, not only the mean.
-3. Save to the workshop profile: `fit_offsets` (hole and shaft bias = measured − modelled, signed, per size range, material, nozzle, layer height, date) and, for press / sliding / free, the measured actual clearance (press_mm, sliding_mm, free_mm; the CAD size follows from CAD = target − bias).
+3. Save to the workshop profile with `source: measured`: `fit_offsets` (hole and shaft bias = measured − modelled, signed, per size range, material, nozzle, layer height, date) and, for press / sliding / free, the measured actual clearance (press_mm, sliding_mm, free_mm; the CAD size follows from CAD = target − bias).
 4. Use those values from then on. Re-run when the machine, material or settings change.
 
-When there is no time for a coupon, say the fits are unverified, and prefer a feature that can be fixed after making (ream, drill, sand) over one that cannot.
+Without a coupon or manual values, say the fits rest on typical values, and prefer a feature that can be fixed after making (ream, drill, sand) over one that cannot.
 
 ## Drawings
 

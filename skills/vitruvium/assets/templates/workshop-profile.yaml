@@ -14,7 +14,7 @@ machines:
   #   threading: [metric, inch]
   #   accessories: [tailstock, steady rest]
   #   notes: ""
-  #   accuracy: { diameter_mm: 0.02, length_mm: 0.1 }   # measured or stated; date it
+  #   accuracy: { diameter_mm: 0.02, length_mm: 0.1, source: typical, ref: "", date: YYYY-MM-DD }   # source: typical | measured | manual
   # - type: milling           # manual | CNC
   #   travel_xyz_mm: [ , , ]
   #   accessories: [dividing head, rotary table]
@@ -27,7 +27,7 @@ machines:
   # - type: cutting           # plasma | oxy | laser | bandsaw | chop saw
   #   max_thickness_mm:
   #   table_mm: [ , ]
-  #   accuracy: { general_mm: 0.5, kerf_mm: 1.5 }
+  #   accuracy: { general_mm: 0.5, kerf_mm: 1.5, source: typical, ref: "", date: YYYY-MM-DD }
   # - type: press-brake
   #   bend_length_mm:
   #   max_thickness_mm:
@@ -35,8 +35,9 @@ machines:
   #   volume_mm: [ , , ]
   #   materials: [PLA, PETG]
   #   nozzle_mm: 0.4
-  #   accuracy: { general_mm: 0.3 }
-  #   fit_offsets:            # from the test coupon (references/manufacturing/tolerances.md)
+  #   model: ""               # brand and model — typical tolerances are researched for it
+  #   accuracy: { general_mm: 0.3, source: typical, ref: "", date: YYYY-MM-DD }
+  #   fit_offsets:            # typical for the model by default; measured (coupon) or manual override it (references/manufacturing/tolerances.md)
   #     - material: PLA
   #       layer_mm: 0.2
   #       nozzle_mm: 0.4
@@ -46,7 +47,10 @@ machines:
   #       press_mm: -0.05         # actual diametral clearance that gave each fit (negative = interference)
   #       sliding_mm: 0.3
   #       free_mm: 0.5
-  #       measured: YYYY-MM-DD
+  #       source: typical         # typical | measured | manual — manual wins; edit freely
+  #       # user changed only one value → keep the rest and tag that one: hole_source: manual, hole_date: YYYY-MM-DD
+  #       ref: ""                 # where a typical value came from
+  #       date: YYYY-MM-DD
 
 hand_tools: []          # grinder, taps M3–M12, dies, ...
 measuring: []           # caliper 0.02, micrometer 0.01, dial indicator, ...
